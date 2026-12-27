@@ -8,15 +8,16 @@
         "icon": {
           "type": "image",
           "texture": "$icon_texture",
-          "size": [20, 20],
+          "size": [22, 22],
           "anchor_from": "center",
-          "anchor_to": "center"
+          "anchor_to": "center",
+          "layer": 3
         }
       }
     ]
   },
   "f1f3_toolbar_button@common_buttons.light_content_button": {
-    "size": [24, 28],
+    "size": [32, 36],
     "$button_content": "hud.f1f3_icon_content",
     "$default_button_texture": "",
     "$hover_button_texture": "textures/ui/button_borderless_imagelesshoverbg",
@@ -24,14 +25,26 @@
     "$locked_button_texture": "",
     "$default_state_border_visible": false,
     "$hover_state_border_visible": false,
-    "$pressed_state_border_visible": false
+    "$pressed_state_border_visible": false,
+    "button_mappings": [
+      {
+        "from_button_id": "button.menu_select",
+        "to_button_id": "$pressed_button_name",
+        "mapping_type": "pressed"
+      },
+      {
+        "from_button_id": "button.menu_ok",
+        "to_button_id": "$pressed_button_name",
+        "mapping_type": "focused"
+      }
+    ]
   },
   "f1f3_toolbar": {
     "type": "panel",
-    "size": [160, 34],
+    "size": [210, 44],
     "anchor_from": "top_middle",
     "anchor_to": "top_middle",
-    "offset": [0, 4],
+    "offset": [0, 36],
     "layer": 90,
     "controls": [
       {
