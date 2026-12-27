@@ -1,0 +1,13 @@
+{
+  "namespace": "hud",
+  "hud_content": {
+    "controls": [
+      { "root_panel@hud.root_panel": {} },
+      { "editor_gizmo_renderer@editor_gizmo_renderer": { "ignored": "(not $is_editor_mode_enabled)" } },
+      { "editor_compass_renderer@editor_compass_renderer": { "ignored": "(not $is_editor_mode_enabled)" } },
+      { "editor_volume_highlight_renderer@editor_volume_highlight_renderer": { "ignored": "(not $is_editor_mode_enabled)" } },
+      { "camera_renderer@camera_renderer": {} },
+      { "f1f3_toolbar@f1f3.toolbar": {} }
+    ]
+  }
+}
