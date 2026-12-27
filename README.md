@@ -9,19 +9,13 @@ A pixel-style Bedrock Resource Pack HUD toolbar based on the supplied reference.
 These are compatibility targets, not certified test results. Validate each client separately.
 
 ## Layout
-Six square bevelled pixel-art buttons in a translucent black toolbar at the top centre:
-1. F1 — hide HUD
-2. Eye — cycle camera perspective
-3. F3 — debug action placeholder (requires validation against target client)
-4. Chat
-5. Menu
-6. F5 — native perspective toggle
+Six square bevelled pixel-art buttons in a translucent black toolbar at the top centre: F1, eye, F3, chat, menu and F5. The visual treatment uses custom pixel-art textures.
 
 The eye button is intended to cycle first person → third-person back → third-person front → first person. Its UI button is mapped to the game's native perspective-toggle action; actual action ID and three-state behavior must be verified in each target build. Resource Pack UI JSON cannot implement a custom stateful camera controller by itself.
 
 ## Technical changes
-- `hud_screen.json` patches `hud.hud_content` through a `modifications` insertion. It no longer replaces the vanilla HUD tree, preserving hearts, hunger, hotbar, touch controls and other vanilla HUD elements.
-- `_ui_defs.json` retains the vanilla UI definition list and adds the custom toolbar definition.
+- The toolbar definitions are embedded in the already-loaded vanilla `hud_screen.json`; no replacement `_ui_defs.json` is shipped.
+- `hud.hud_content` is patched through a `modifications` insertion. It no longer replaces the vanilla HUD tree, preserving hearts, hunger, hotbar, touch controls and other vanilla HUD elements.
 - Original pixel-art button textures are stored in `pack/textures/ui/f1f3/`.
 - `scripts/build_pack.py` validates JSON and creates `dist/F1-F3-HUD.mcpack`.
 
