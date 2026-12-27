@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "F1-F3 HUD",
+    "description": "Compact F1 / camera perspective / F3 toolbar for Bedrock UI",
+    "uuid": "7b3e6c5d-6c12-4a89-9d5b-21a8e4f6c301",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      70
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "d0c8e4f2-9b61-4f37-a2a1-6d7e8f901234",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}
