@@ -21,6 +21,7 @@ The eye button is intended to cycle first person → third-person back → third
 
 ## Technical changes
 - `hud_screen.json` patches `hud.hud_content` through a `modifications` insertion. It no longer replaces the vanilla HUD tree, preserving hearts, hunger, hotbar, touch controls and other vanilla HUD elements.
+- `_ui_defs.json` retains the vanilla UI definition list and adds the custom toolbar definition.
 - Original pixel-art button textures are stored in `pack/textures/ui/f1f3/`.
 - `scripts/build_pack.py` validates JSON and creates `dist/F1-F3-HUD.mcpack`.
 
