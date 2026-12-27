@@ -3,7 +3,7 @@
   "f1f3_toolbar_button": {
     "type": "button",
     "size": [
-      "16.666%",
+      48,
       44
     ],
     "button_mappings": [
@@ -19,8 +19,8 @@
           "type": "image",
           "texture": "$texture",
           "size": [
-            40,
-            40
+            44,
+            42
           ],
           "anchor_from": "center",
           "anchor_to": "center"
@@ -31,7 +31,7 @@
   "f1f3_toolbar": {
     "type": "panel",
     "size": [
-      "48%",
+      300,
       52
     ],
     "anchor_from": "top_middle",
