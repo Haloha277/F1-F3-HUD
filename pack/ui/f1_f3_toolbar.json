@@ -2,56 +2,106 @@
   "namespace": "f1f3",
   "toolbar_button": {
     "type": "button",
-    "size": [38, 34],
-    "layer": 90,
-    "sound_name": "random.click",
+    "size": [
+      "16.666%",
+      44
+    ],
     "button_mappings": [
-      { "from_button_id": "button.menu_select", "to_button_id": "$pressed_button_name", "mapping_type": "pressed" }
+      {
+        "from_button_id": "button.menu_select",
+        "to_button_id": "$pressed_button_name",
+        "mapping_type": "pressed"
+      }
     ],
     "controls": [
       {
-        "frame": {
+        "image": {
           "type": "image",
-          "texture": "textures/ui/Black",
-          "alpha": 0.78,
-          "size": ["100%", "100%"]
-        }
-      },
-      {
-        "caption": {
-          "type": "label",
-          "text": "$caption",
-          "font_type": "MinecraftTen",
-          "font_size": "normal",
-          "color": [0.88, 0.92, 0.98],
-          "text_alignment": "center",
+          "texture": "$texture",
+          "size": [
+            40,
+            40
+          ],
           "anchor_from": "center",
-          "anchor_to": "center",
-          "size": ["100%", "100%"]
+          "anchor_to": "center"
         }
       }
     ]
   },
   "toolbar": {
     "type": "panel",
-    "size": ["100%c", 38],
+    "size": [
+      "48%",
+      52
+    ],
     "anchor_from": "top_middle",
     "anchor_to": "top_middle",
-    "offset": [0, 8],
+    "offset": [
+      0,
+      5
+    ],
     "layer": 90,
     "controls": [
+      {
+        "background": {
+          "type": "image",
+          "texture": "textures/ui/Black",
+          "alpha": 0.48,
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "layer": 0
+        }
+      },
       {
         "buttons": {
           "type": "stack_panel",
           "orientation": "horizontal",
-          "size": ["100%c", 34],
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 1,
           "controls": [
-            { "f1@f1f3.toolbar_button": { "$caption": "F1", "$pressed_button_name": "button.hide_gui_all" } },
-            { "camera@f1f3.toolbar_button": { "$caption": "◉", "$pressed_button_name": "button.toggle_camera_perspective" } },
-            { "f3@f1f3.toolbar_button": { "$caption": "F3", "$pressed_button_name": "button.debug_screen" } },
-            { "chat@f1f3.toolbar_button": { "$caption": "…", "$pressed_button_name": "button.chat" } },
-            { "menu@f1f3.toolbar_button": { "$caption": "≡", "$pressed_button_name": "button.menu_pause" } },
-            { "f5@f1f3.toolbar_button": { "$caption": "F5", "$pressed_button_name": "button.toggle_camera_perspective" } }
+            {
+              "f1@f1f3.toolbar_button": {
+                "$texture": "textures/ui/f1f3/f1",
+                "$pressed_button_name": "button.hide_gui_all"
+              }
+            },
+            {
+              "eye@f1f3.toolbar_button": {
+                "$texture": "textures/ui/f1f3/eye",
+                "$pressed_button_name": "button.toggle_camera_perspective"
+              }
+            },
+            {
+              "f3@f1f3.toolbar_button": {
+                "$texture": "textures/ui/f1f3/f3",
+                "$pressed_button_name": "button.debug_screen"
+              }
+            },
+            {
+              "chat@f1f3.toolbar_button": {
+                "$texture": "textures/ui/f1f3/chat",
+                "$pressed_button_name": "button.chat"
+              }
+            },
+            {
+              "menu@f1f3.toolbar_button": {
+                "$texture": "textures/ui/f1f3/menu",
+                "$pressed_button_name": "button.menu_pause"
+              }
+            },
+            {
+              "f5@f1f3.toolbar_button": {
+                "$texture": "textures/ui/f1f3/f5",
+                "$pressed_button_name": "button.toggle_camera_perspective"
+              }
+            }
           ]
         }
       }

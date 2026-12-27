@@ -1,40 +1,37 @@
 # F1-F3 HUD
 
-A Bedrock Resource Pack project recreating the compact toolbar from the supplied reference.
+A pixel-style Bedrock Resource Pack HUD toolbar based on the supplied reference.
 
 ## Target clients
 - Minecraft Bedrock Patched 1.26.30
 - Minecraft Bedrock 1.26.71
 
-These are requested compatibility targets, not claims of verified runtime support. Each must be tested independently because the Bedrock JSON UI is version-sensitive.
-
-## Current scope
-- Resource Pack only: no Behavior Pack, Script API, or world commands.
-- Compact top-centre toolbar prototype with F1, eye, F3, chat, menu and F5 controls.
-- Eye control is intended to cycle the native camera perspectives: first person → third-person back → third-person front → first person.
-- Uses vanilla UI assets; no original creator's pack assets are redistributed.
-
-## Build
-Run `python scripts/build_pack.py`. Output: `dist/F1-F3-HUD.mcpack`.
-
-## Install
-Open the `.mcpack` with Minecraft, activate it under Global Resources or the world's Resource Packs, and place it below other packs that override `hud_screen.json`.
-
-## Compatibility and limitations
-The UI definitions are a prototype, not yet certified against either target client. Importing successfully does not prove that all controls work. The native camera perspective cycle is a game-level action; its UI button identifier must be validated in-game. The eye button must not be implemented by running `/camera` commands.
-
-A Resource Pack cannot guarantee control over all UI elements if another active UI pack replaces the same vanilla screen. This project avoids shipping a copied full vanilla HUD file, which would be fragile across versions.
+These are compatibility targets, not certified test results. Validate each client separately.
 
 ## Layout
-```
-pack/manifest.json
-pack/ui/_ui_defs.json
-pack/ui/hud_screen.json
-pack/ui/f1_f3_toolbar.json
-scripts/build_pack.py
-scripts/validate_pack.py
-.github/workflows/build.yml
-```
+Six square bevelled pixel-art buttons in a translucent black toolbar at the top centre:
+1. F1 — hide HUD
+2. Eye — cycle camera perspective
+3. F3 — debug action placeholder (requires validation against target client)
+4. Chat
+5. Menu
+6. F5 — native perspective toggle
+
+The eye button is intended to cycle first person → third-person back → third-person front → first person. Its UI button is mapped to the game's native perspective-toggle action; actual action ID and three-state behavior must be verified in each target build. Resource Pack UI JSON cannot implement a custom stateful camera controller by itself.
+
+## Technical changes
+- `hud_screen.json` patches `hud.hud_content` through a `modifications` insertion. It no longer replaces the vanilla HUD tree, preserving hearts, hunger, hotbar, touch controls and other vanilla HUD elements.
+- Original pixel-art button textures are stored in `pack/textures/ui/f1f3/`.
+- `scripts/build_pack.py` validates JSON and creates `dist/F1-F3-HUD.mcpack`.
+
+## Build
+Run `python scripts/build_pack.py`.
+
+## Install
+Import the `.mcpack`, activate it in Resource Packs, and keep it above other packs that modify the HUD UI.
+
+## Compatibility
+No in-game test has been performed yet on Patched 1.26.30 or 1.26.71. UI definitions and action IDs may differ between patched builds. A successful import is not proof that the buttons work.
 
 ## License
-Project source: MIT. Minecraft names and vanilla game assets remain property of their respective owners.
+Original project textures and source are MIT. Minecraft trademarks and vanilla assets remain property of their owners.

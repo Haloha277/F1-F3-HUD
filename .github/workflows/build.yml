@@ -3,8 +3,6 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  release:
-    types: [published]
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -12,11 +10,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.x"
-      - name: Validate and build
-        run: python scripts/build_pack.py
-      - name: Upload mcpack artifact
-        uses: actions/upload-artifact@v4
+          python-version: '3.x'
+      - run: python scripts/build_pack.py
+      - uses: actions/upload-artifact@v4
         with:
           name: F1-F3-HUD-mcpack
           path: dist/F1-F3-HUD.mcpack
